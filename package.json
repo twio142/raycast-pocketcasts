@@ -1,0 +1,65 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "pocketcasts",
+  "title": "Pocket Casts",
+  "description": "Browse and manage your Pocket Casts podcasts, episodes and Up Next queue",
+  "icon": "icon.png",
+  "author": "twio142",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "podcasts",
+      "title": "Podcasts",
+      "description": "Browse your subscribed podcasts",
+      "mode": "view"
+    },
+    {
+      "name": "latest",
+      "title": "Latest Episodes",
+      "description": "Browse the latest episodes of your subscribed podcasts",
+      "mode": "view"
+    },
+    {
+      "name": "up-next",
+      "title": "Up Next",
+      "description": "Browse and manage your Up Next queue",
+      "mode": "view"
+    },
+    {
+      "name": "search",
+      "title": "Search Podcasts",
+      "description": "Search Pocket Casts and subscribe to podcasts",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "email",
+      "title": "Email",
+      "description": "Pocket Casts account email",
+      "type": "textfield",
+      "required": true
+    },
+    {
+      "name": "password",
+      "title": "Password",
+      "description": "Pocket Casts account password",
+      "type": "password",
+      "required": true
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop"
+  },
+  "dependencies": {
+    "@raycast/api": "^1.x",
+    "node-html-markdown": "2.0.0",
+    "pinyin-pro": "3.29.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "19.0.10",
+    "typescript": "^5"
+  }
+}
