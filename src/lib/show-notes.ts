@@ -13,13 +13,27 @@ const STRIPPED_ELEMENTS = ["audio", "video", "iframe", "script", "style"];
 let converter: NodeHtmlMarkdown | undefined;
 const memo = new Map<string, string>();
 
-/** Escape Markdown characters and keep line breaks, for the rare plain-text show notes. */
+/**
+ * Escape Markdown characters and keep line breaks, for the rare plain-text show notes.
+ * Each line becomes its own paragraph: Tinycast ignores hard breaks ("  \n") inside a paragraph.
+ */
 export function plainTextToMarkdown(text: string): string {
   return text
     .replace(/\r\n?/g, "\n")
     .trim()
     .replace(/([\\`*_{}[\]()#+\-.!<>|~])/g, "\\$1")
-    .replace(/\n/g, "  \n");
+    .replace(/\n/g, "\n\n");
+}
+
+/**
+ * Turn hard line breaks (two or more trailing spaces, as node-html-markdown emits for `<br>`)
+ * into paragraph breaks, since Tinycast ignores hard breaks. Fenced code blocks are left alone.
+ */
+export function hardBreaksToParagraphs(md: string): string {
+  return md
+    .split(/(```[\s\S]*?```)/)
+    .map((part, i) => (i % 2 === 1 ? part : part.replace(/[ \t]{2,}\n/g, "\n\n")))
+    .join("");
 }
 
 /** Remove media/script elements and every `style` and `class` attribute. */
@@ -38,7 +52,7 @@ export function rewriteAutolinks(md: string): string {
 
 /** Collapse blank runs, drop empty links and images without a source. */
 export function tidyMarkdown(md: string): string {
-  let out = md
+  let out = hardBreaksToParagraphs(md)
     .replace(/!\[[^\]]*\]\(\s*\)/g, "")
     .replace(/(^|[^!\\])\[\s*\]\([^)]*\)/g, "$1")
     .replace(/\[\s*\]\(\s*\)/g, "")
